@@ -118,6 +118,9 @@
 
 			<!-- Execute as template so we can load style options. -->
 			{{ $style = $style | resources.ExecuteAsTemplate $path site }}
+
+			{{/* Prevent the error "Concat must be of the same Media Type" */}}
+			{{ $style = print .Content | resources.FromString $path }}
 		{{ end }}
 
 		<!--
@@ -142,7 +145,6 @@
 		{{ errorf "no files for %s" $key }}
 	{{ end }}
 
-
 	{{/*
 		Concatenate all files into one, minify, and fingerprint them.
 
@@ -151,7 +153,7 @@
 		are kept which usually contains the license.
 		See https://github.com/tdewolff/minify#js for more details.
 	*/}}
-	{{ $bundle := . | resources.Concat $bundleName | minify | resources.Fingerprint "md5" }}
+	{{ $bundle := . | resources.Concat $bundleName | minify | resources.Fingerprint "sha256" }}
 
 	<!-- Check if JS has actual content and if so, set in scratch. -->
 	{{ if and $bundle (gt (len $bundle.Content) 0) }}
