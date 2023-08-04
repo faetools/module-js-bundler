@@ -1,8 +1,4 @@
-title: Example CSS Bundler Site
+title: Example JS Bundler Site
 module:
   imports:
     - path: github.com/faetools/module-js-bundler
-build:
-  writeStats: true
-# params:
-#   skipPostCSS: true
