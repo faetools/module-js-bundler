@@ -7,7 +7,6 @@
 	<meta name="description" content="{{ .Description | default .Site.Params.description }}">
 	{{- end }}
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	{{ partial "head/css" . }}
 </head>
 
 <header>
@@ -24,5 +23,7 @@
 </header>
 
 {{- block "main" . }}{{- end }}
+
+{{ partial "footer/js" . }}
 
 </html>
