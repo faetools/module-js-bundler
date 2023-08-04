@@ -94,9 +94,12 @@
 	*/}}
 
 	{{/* Makes files unique and sort them by key. */}}
-	{{ $files = sort (uniq $files) "Key" }}
-
+	{{ $s := newScratch }}
 	{{ range $files }}
+		{{ $s.SetInMap "files" .Key . }}
+	{{ end }}
+
+	{{ range $s.GetSortedMapValues "files" }}
 		{{ $path := .Key }}
 		{{ $style := . }}
 
@@ -120,7 +123,7 @@
 			{{ $style = $style | resources.ExecuteAsTemplate $path site }}
 
 			{{/* Prevent the error "Concat must be of the same Media Type" */}}
-			{{ $style = print .Content | resources.FromString $path }}
+			{{ $style = print $style.Content | resources.FromString $path }}
 		{{ end }}
 
 		<!--
@@ -137,7 +140,7 @@
 	<!-- Construct a short bundle name. -->
 	{{ $bundleNameFormat := "$1$2.js" }}
 	{{ if $hasTemplates }}
-		{{ $bundleNameFormat = printf "$1.%s$2.css" site.Language }}
+		{{ $bundleNameFormat = printf "$1.%s$2.js" site.Language }}
 	{{ end }}
 
 	{{ $bundleName := replaceRE "^(.)[^-]+(.*)$" $bundleNameFormat $key }}

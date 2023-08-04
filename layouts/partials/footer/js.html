@@ -28,5 +28,6 @@
 
 {{ range $pageBundles.Get "footer" }}{{ with index . "bundle" }}
 	<script src="{{ .RelPermalink }}"
-		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }} async></script>
+		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}
+		async></script>
 {{ end }}{{ end }}
