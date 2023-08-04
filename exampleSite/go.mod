@@ -1,7 +1,7 @@
-module github.com/faetools/theme-minimal/exampleSite
+module github.com/faetools/module-js-bundler/exampleSite
 
 go 1.19
 
-replace github.com/faetools/module-css-bundler => ../
+replace github.com/faetools/module-js-bundler => ../
 
-require github.com/faetools/module-css-bundler v0.0.0-00010101000000-000000000000 // indirect
+require github.com/faetools/module-js-bundler v0.0.0-20230804220106-c8ed6c23ec5c // indirect
