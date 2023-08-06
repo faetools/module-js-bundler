@@ -159,7 +159,7 @@
 	{{ $bundle := . | resources.Concat $bundleName | minify }}
 
 	{{ if hugo.IsProduction }}
-		{{ $bundle = $bundle | resources.Fingerprint "sha256" }}
+		{{ $bundle = $bundle | fingerprint }}
 	{{ end }}
 
 	<!-- Check if JS has actual content and if so, set in scratch. -->
