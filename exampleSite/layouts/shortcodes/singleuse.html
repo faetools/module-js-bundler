@@ -1,1 +1,7 @@
+{{- /*
+singleuse renders Inner in a mark of class only-on-this-page, whose scripts
+in assets/js/singleuse are bundled apart, since only one page calls it.
+
+inner template.HTML
+*/ -}}
 <mark class="only-on-this-page">{{ .Inner }}</mark>{{- "" -}}
