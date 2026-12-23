@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Blogs on Example JS Bundler Site</title>
+		<link>https://example.org/blog/</link>
+		<description>Recent content in Blogs on Example JS Bundler Site</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+			<atom:link href="https://example.org/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>A blog post</title>
+				<link>https://example.org/blog/post/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/blog/post/</guid>
+				<description>&lt;p&gt;This &lt;mark class=&#34;shortcode&#34;&gt;is&lt;/mark&gt; a &lt;mark class=&#34;shortcode&#34;&gt;red word&lt;/mark&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Special Page</title>
+				<link>https://example.org/blog/special/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/blog/special/</guid>
+				<description>&lt;p&gt;This is a &lt;mark class=&#34;only-on-this-page&#34;&gt;special shortcode&lt;/mark&gt; because it&amp;rsquo;s only used once.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
