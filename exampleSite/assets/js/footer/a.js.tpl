@@ -1,1 +1,1 @@
-console.log('hello from a.js - got context {{ printf "%#v" . }}')
+console.log('hello from a.js - got the site {{ .Title }}')
