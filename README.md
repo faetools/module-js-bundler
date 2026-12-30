@@ -3,6 +3,37 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
+<h3 align="center">One script file per page instead of many</h3>
+
+A Hugo module that gathers the JavaScript of a site and of the modules it uses into minified bundles. Drop a script into a folder and it is on every page. Put it in a folder named after a shortcode, and only pages that need it load it. The file names change with the content, so browsers can keep them for good.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-js-bundler
+```
+
+Then load the bundles at the end of each page:
+
+```go-html-template
+{{ partial "footer/js" . }}
+```
+
+Where a script goes in `assets/` decides who loads it:
+
+| Folder | Loaded by |
+| --- | --- |
+| `assets/`, `assets/js/` or `assets/js/footer/` | every page |
+| `assets/js/myshortcode/` or `assets/js/shortcodes/myshortcode/` | every page, or, where only one page uses the shortcode `myshortcode`, that page alone; nobody where none does |
+
+- Scripts are bundled in the order of their paths. Name a script accordingly where it needs another one first.
+- A script whose name ends in `.js.tpl` is a template that gets the site, so it can use its parameters: `const title = '{{ .Title }}';`
+- A script whose name starts with `_` is left out.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
